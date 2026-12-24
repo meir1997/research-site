@@ -7,7 +7,7 @@ async function open(p) {
   const d = await r.json(), s = crypto.subtle;
   const k = await s.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(d.salt), iterations: d.iter }, await s.importKey('raw', new TextEncoder().encode(p), 'PBKDF2', false, ['deriveKey']), { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
   const html = new TextDecoder().decode(await s.decrypt({ name: 'AES-GCM', iv: bytes(d.iv) }, k, bytes(d.data)));
-  mem.set(p); main.innerHTML = html;
+  mem.set(p); main.innerHTML = html; document.body.classList.remove('locked');
   main.querySelectorAll('a').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; });
   const b = document.createElement('button'); b.className = 'out'; b.textContent = 'נעילת האתר במכשיר הזה'; b.onclick = () => { mem.del(); location.reload(); }; main.append(b);
 }
