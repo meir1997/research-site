@@ -78,3 +78,16 @@ body.locked{background:var(--night);color:var(--on-night)}
 @media(max-width:560px){.two,.todo ul{grid-template-columns:1fr}.stage{padding-right:64px}.stage::before{width:47px;height:47px;line-height:37px;font-size:24px}.stage::after{right:22px}.fork{width:calc(100% - 23px);margin-right:23px}.tiles summary{padding:13px;min-height:118px}.num{left:12px;top:76px;font-size:30px}.dots{width:calc(var(--c)*8px);height:calc(var(--r)*8px);background:radial-gradient(circle at 4px 4px,var(--no) 2.6px,transparent 3.1px) 0 0/8px 8px}}
 .qs{padding:0 16px 14px;display:flex;flex-direction:column;gap:10px}.qs h4{font-family:var(--display);font-size:22px;color:var(--no);margin-top:8px}.qs p{font-size:16px;color:var(--muted)}
 .qs ol{list-style:decimal;padding-right:28px;display:flex;flex-direction:column;gap:12px}.qs li::marker{color:var(--no);font-weight:700}.qs li strong,.qs li span{display:block;line-height:1.35}.qs li span{font-size:16px;color:var(--muted);margin-top:2px}
+/* timeline */
+.when{margin-top:64px;display:flex;flex-direction:column;gap:18px}
+.tlkey{gap:24px;color:var(--ink)}.tlkey span{display:flex;align-items:center;gap:8px}.key.tlkey i,.track .goal,.track .off{display:block;width:16px;height:16px;border-radius:50%;background:var(--no);border:0}.key.tlkey .off,.track .off{background:var(--card);border:2.5px solid var(--muted)}
+.tl{background:var(--card);border-radius:18px;padding:16px}
+.tl li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line)}
+.tl h3{font-size:22px;line-height:1.2}.tl b{color:var(--open);background:var(--open-bg);border-radius:8px;padding:2px 9px;font-size:16px}
+.tl p{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;line-height:1.4}.tl p span{color:var(--muted)}
+.track{grid-column:1/-1;position:relative;height:16px;margin:8px 8px 0;background:linear-gradient(var(--line),var(--line)) center/100% 2px no-repeat}
+.track::before{content:"";position:absolute;right:calc(12/22*100%);top:0;bottom:0;width:2px;background:var(--line)}
+.track i{position:absolute;top:0;right:calc(var(--a)/22*100% - 8px)}
+.track .lead,.track .span{right:calc(var(--a)/22*100%);width:calc((var(--b) - var(--a))/22*100%);border-radius:8px}.track .lead{top:4px;height:8px;background:var(--gold)}.track .span{height:16px;background:var(--no)}
+.tl .years{position:relative;display:block;height:26px;margin:0 8px;padding:0;border:0;color:var(--muted);font-weight:700;font-size:16px}.years span{position:absolute;right:0}.years span+span{right:calc(12/22*100%)}
+.now{font-size:24px;margin-top:6px}.steps{list-style:decimal;padding-right:26px;display:grid;gap:8px}.steps li::marker{color:var(--no);font-weight:700}
